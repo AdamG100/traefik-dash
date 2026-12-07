@@ -1,7 +1,9 @@
 name: Build
 
-# Builds every pull request on the latest Node.js 26. Dependency updates are
-# merged only once this passes (dependency-updates.yml).
+# Builds and runs every pull request on the latest Node.js 26. Dependency updates
+# are merged only once this passes (dependency-updates.yml), and a merge releases
+# the image, so the built server is started and its pages requested: a build that
+# passes can still fail on every request.
 
 on:
   pull_request:
@@ -25,3 +27,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # The server the image runs, serving the build. /api goes to Traefik, which
+      # isn't here, so it isn't requested.
+      - uses: AdamG100/.github/smoke-test@smoke-test
+        env:
+          PORT: "3000"
+        with:
+          start: node server.js
+          url: http://127.0.0.1:3000
+          paths: / /index.html /favicon.svg
