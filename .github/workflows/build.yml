@@ -29,7 +29,7 @@ jobs:
       - run: npm run build
       # The server the image runs, serving the build. /api goes to Traefik, which
       # isn't here, so it isn't requested.
-      - uses: AdamG100/.github/smoke-test@smoke-test
+      - uses: AdamG100/.github/smoke-test@main
         env:
           PORT: "3000"
         with:
