@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/poppins": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/poppins": "^5.3.1",
     "@ninna-ui/core": "^0.7.0",
     "@ninna-ui/data-display": "^0.7.0",
     "@ninna-ui/forms": "^0.7.0",
@@ -22,7 +22,7 @@
     "express": "^5.3.0",
     "helmet": "^8.3.0",
     "http-proxy-middleware": "^4.2.2",
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -32,7 +32,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~7.0.2",
     "vite": "^8.4.1"
