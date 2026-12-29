@@ -87,3 +87,20 @@ jobs:
         with:
           path: .node-base
           key: node-base-${{ needs.base-image.outputs.digest }}
+
+  # GitHub sends no email when a run that a bot started fails, such as the one after a
+  # dependency update, so a failure is raised as an issue. It closes after the next
+  # build that works.
+  alert:
+    name: Alert if it failed
+    needs: [base-image, build-and-push]
+    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || needs.build-and-push.result == 'success') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: AdamG100/.github/alert@main
+        with:
+          title: The release failed
+          items: ${{ contains(needs.*.result, 'failure') && 'The image could not be built or published, so the one before it is still the newest.' || '' }}
+          details: See [the run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
