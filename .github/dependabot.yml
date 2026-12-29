@@ -15,7 +15,7 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
   # npm packages, looked at every night. New versions are gathered into one
-  # pull request per group, which is merged in the nightly run
+  # pull request per group, which is merged in a nightly run
   # (workflows/dependency-updates.yml). Security fixes come as their own group
   # and are merged as soon as they pass.
   - package-ecosystem: npm
