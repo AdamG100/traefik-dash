@@ -4,18 +4,26 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 0 * * *"
+      timezone: Africa/Johannesburg
     cooldown:
       default-days: 3
-  # npm packages, looked at every two days. New versions are gathered into one
-  # pull request per group, which waits until it is worth merging
+    groups:
+      # One pull request for all of them, major updates included.
+      actions-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+  # npm packages, looked at every night. New versions are gathered into one
+  # pull request per group, which is merged in the nightly run
   # (workflows/dependency-updates.yml). Security fixes come as their own group
   # and are merged as soon as they pass.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: cron
-      cronjob: "0 3 */2 * *"
+      cronjob: "0 0 * * *"
+      timezone: Africa/Johannesburg
     open-pull-requests-limit: 10
     # A new version waits 3 days before it is offered, so a broken release is
     # usually fixed or withdrawn by then. Security fixes don't wait.
